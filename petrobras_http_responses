@@ -1,0 +1,1301 @@
+{
+    "annotations": {
+      "list": [
+        {
+          "builtIn": 1,
+          "datasource": {
+            "type": "grafana",
+            "uid": "-- Grafana --"
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "type": "dashboard"
+        }
+      ]
+    },
+    "editable": true,
+    "fiscalYearStartMonth": 0,
+    "graphTooltip": 0,
+    "id": 659,
+    "links": [],
+    "panels": [
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "id": 6,
+        "panels": [],
+        "title": "petrobrasecossistema-prd",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "gcp-prometheus"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": true,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "2"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "2XX"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "3"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "3XX"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "4"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "4XX"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "5"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "5XX"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "0"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Others"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "2XX"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "semi-dark-green",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Others"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "light-purple",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 12,
+          "x": 0,
+          "y": 1
+        },
+        "id": 1,
+        "options": {
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "multi",
+            "sort": "desc"
+          }
+        },
+        "pluginVersion": "12.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "disableTextWrap": false,
+            "editorMode": "code",
+            "expr": "sum by(httpStatus200Intranet) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",  http_request_count_graff=~\"$httpStatus200Intranet\"} [${__interval}]))",
+            "fullMetaSearch": false,
+            "includeNullMetadata": true,
+            "legendFormat": "2XX",
+            "range": true,
+            "refId": "A",
+            "useBackend": false
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(httpStatus300Intranet) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",  http_request_count_graff=~\"$httpStatus300Intranet\"} [${__interval}]))",
+            "hide": false,
+            "instant": false,
+            "legendFormat": "3XX",
+            "range": true,
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(httpStatus400Intranet) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",  http_request_count_graff=~\"$httpStatus400Intranet\"} [${__interval}]))",
+            "hide": false,
+            "instant": false,
+            "legendFormat": "4XX",
+            "range": true,
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(httpStatus500Intranet) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",  http_request_count_graff=~\"$httpStatus500Intranet\"} [${__interval}]))",
+            "hide": false,
+            "instant": false,
+            "legendFormat": "5XX",
+            "range": true,
+            "refId": "D"
+          }
+        ],
+        "title": "petrobrasecossistema-prd (Intranet)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "gcp-prometheus"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 1,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 2,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "always",
+              "spanNulls": true,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": [
+            {
+              "__systemRef": "hideSeriesFrom",
+              "matcher": {
+                "id": "byNames",
+                "options": {
+                  "mode": "exclude",
+                  "names": [
+                    "429"
+                  ],
+                  "prefix": "All except:",
+                  "readOnly": true
+                }
+              },
+              "properties": [
+                {
+                  "id": "custom.hideFrom",
+                  "value": {
+                    "legend": false,
+                    "tooltip": false,
+                    "viz": false
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "429"
+              },
+              "properties": []
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 12,
+          "x": 12,
+          "y": 1
+        },
+        "id": 2,
+        "options": {
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "multi",
+            "sort": "desc"
+          }
+        },
+        "pluginVersion": "12.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",  http_request_count_graff=~\"429\"} [${__interval}]))",
+            "hide": false,
+            "instant": false,
+            "legendFormat": "__auto",
+            "range": true,
+            "refId": "B"
+          }
+        ],
+        "title": "HTTP 429 - petrobrasecossistema-prd (Intranet))",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "gcp-prometheus"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "custom": {
+              "align": "auto",
+              "cellOptions": {
+                "type": "auto"
+              },
+              "inspect": false
+            },
+            "mappings": [],
+            "noValue": "0",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 17,
+          "w": 24,
+          "x": 0,
+          "y": 13
+        },
+        "id": 8,
+        "options": {
+          "cellHeight": "sm",
+          "footer": {
+            "countRows": false,
+            "enablePagination": true,
+            "fields": "",
+            "reducer": [
+              "sum"
+            ],
+            "show": false
+          },
+          "showHeader": true,
+          "sortBy": [
+            {
+              "desc": true,
+              "displayName": "Time"
+            }
+          ]
+        },
+        "pluginVersion": "12.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "disableTextWrap": false,
+            "editorMode": "code",
+            "expr": "sum by(url_map_name) (\n  increase(logging_googleapis_com:user_http_request_count_graff{\n    url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",\n    http_request_count_graff=\"400\"\n  }[1h])\n)",
+            "format": "time_series",
+            "fullMetaSearch": false,
+            "includeNullMetadata": true,
+            "interval": "1h",
+            "legendFormat": "400",
+            "range": true,
+            "refId": "A",
+            "useBackend": false
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(url_map_name) (\n  increase(logging_googleapis_com:user_http_request_count_graff{\n    url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",\n    http_request_count_graff=\"401\"\n  }[1h])\n)",
+            "format": "time_series",
+            "hide": false,
+            "instant": false,
+            "interval": "1h",
+            "legendFormat": "401",
+            "range": true,
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(url_map_name) (\n  increase(logging_googleapis_com:user_http_request_count_graff{\n    url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",\n    http_request_count_graff=\"403\"\n  }[1h])\n)",
+            "format": "time_series",
+            "hide": false,
+            "instant": false,
+            "interval": "1h",
+            "legendFormat": "403",
+            "range": true,
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(url_map_name) (\n  increase(logging_googleapis_com:user_http_request_count_graff{\n    url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",\n    http_request_count_graff=\"404\"\n  }[1h])\n)",
+            "format": "time_series",
+            "hide": false,
+            "instant": false,
+            "interval": "1h",
+            "legendFormat": "404",
+            "range": true,
+            "refId": "D"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(url_map_name) (\n  increase(logging_googleapis_com:user_http_request_count_graff{\n    url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",\n    http_request_count_graff=\"429\"\n  }[1h])\n)",
+            "hide": false,
+            "instant": false,
+            "interval": "1h",
+            "legendFormat": "429",
+            "range": true,
+            "refId": "E"
+          }
+        ],
+        "title": "HTTP request 4xx (Intranet)",
+        "transformations": [
+          {
+            "id": "joinByField",
+            "options": {
+              "byField": "Time",
+              "mode": "outer"
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {},
+              "includeByName": {},
+              "indexByName": {},
+              "renameByName": {
+                "400": "400 (Bad Request )",
+                "401": "401 (Unauthorized)",
+                "403": "403 (Forbidden)",
+                "404": "404 (Not Found)",
+                "429": "429 (Too Many Requests)"
+              }
+            }
+          }
+        ],
+        "type": "table"
+      },
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 30
+        },
+        "id": 5,
+        "panels": [],
+        "title": "petrobrasecossistemaint-prod1",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "gcp-prometheus"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 0,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "auto",
+              "spanNulls": true,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "2"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "2XX"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "3"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "3XX"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "4"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "4XX"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "5"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "5XX"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "0"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Others"
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "2XX"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "semi-dark-green",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Others"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "light-purple",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 12,
+          "x": 0,
+          "y": 31
+        },
+        "id": 7,
+        "options": {
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "multi",
+            "sort": "desc"
+          }
+        },
+        "pluginVersion": "12.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "disableTextWrap": false,
+            "editorMode": "code",
+            "expr": "sum by(httpStatus200Portal) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",  http_request_count_graff=~\"$httpStatus200Portal\"} [${__interval}]))",
+            "fullMetaSearch": false,
+            "includeNullMetadata": true,
+            "legendFormat": "2XX",
+            "range": true,
+            "refId": "A",
+            "useBackend": false
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(httpStatus300Portal) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",  http_request_count_graff=~\"$httpStatus300Portal\"} [${__interval}]))",
+            "hide": false,
+            "instant": false,
+            "legendFormat": "3XX",
+            "range": true,
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(httpStatus400Portal) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",  http_request_count_graff=~\"$httpStatus400Portal\"} [${__interval}]))",
+            "hide": false,
+            "instant": false,
+            "legendFormat": "4XX",
+            "range": true,
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(httpStatus500Portal) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",  http_request_count_graff=~\"$httpStatus500Portal\"} [${__interval}]))",
+            "hide": false,
+            "instant": false,
+            "legendFormat": "5XX",
+            "range": true,
+            "refId": "D"
+          }
+        ],
+        "title": "HTTP request (Portal)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "gcp-prometheus"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 1,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 2,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "always",
+              "spanNulls": true,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            }
+          },
+          "overrides": [
+            {
+              "__systemRef": "hideSeriesFrom",
+              "matcher": {
+                "id": "byNames",
+                "options": {
+                  "mode": "exclude",
+                  "names": [
+                    "429"
+                  ],
+                  "prefix": "All except:",
+                  "readOnly": true
+                }
+              },
+              "properties": [
+                {
+                  "id": "custom.hideFrom",
+                  "value": {
+                    "legend": false,
+                    "tooltip": false,
+                    "viz": false
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "429"
+              },
+              "properties": []
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 12,
+          "x": 12,
+          "y": 31
+        },
+        "id": 4,
+        "options": {
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "multi",
+            "sort": "desc"
+          }
+        },
+        "pluginVersion": "12.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "disableTextWrap": false,
+            "editorMode": "code",
+            "expr": "sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",  http_request_count_graff=\"429\"} [${__interval}]))",
+            "fullMetaSearch": false,
+            "includeNullMetadata": true,
+            "legendFormat": "__auto",
+            "range": true,
+            "refId": "A",
+            "useBackend": false
+          }
+        ],
+        "title": "HTTP 429 - petrobrasecossistemaint-prod1 (Portal)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "gcp-prometheus"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "custom": {
+              "align": "auto",
+              "cellOptions": {
+                "type": "auto"
+              },
+              "inspect": false
+            },
+            "mappings": [],
+            "noValue": "0",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": 0
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 17,
+          "w": 24,
+          "x": 0,
+          "y": 43
+        },
+        "id": 10,
+        "options": {
+          "cellHeight": "sm",
+          "footer": {
+            "countRows": false,
+            "enablePagination": true,
+            "fields": "",
+            "reducer": [
+              "sum"
+            ],
+            "show": false
+          },
+          "showHeader": true,
+          "sortBy": [
+            {
+              "desc": true,
+              "displayName": "Time"
+            }
+          ]
+        },
+        "pluginVersion": "12.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "disableTextWrap": false,
+            "editorMode": "code",
+            "expr": "sum by(url_map_name) (\n  increase(logging_googleapis_com:user_http_request_count_graff{\n    url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",\n    http_request_count_graff=\"400\"\n  }[1h])\n)",
+            "format": "time_series",
+            "fullMetaSearch": false,
+            "includeNullMetadata": true,
+            "interval": "1h",
+            "legendFormat": "400",
+            "range": true,
+            "refId": "A",
+            "useBackend": false
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(url_map_name) (\n  increase(logging_googleapis_com:user_http_request_count_graff{\n    url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",\n    http_request_count_graff=\"401\"\n  }[1h])\n)",
+            "format": "time_series",
+            "hide": false,
+            "instant": false,
+            "interval": "1h",
+            "legendFormat": "401",
+            "range": true,
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(url_map_name) (\n  increase(logging_googleapis_com:user_http_request_count_graff{\n    url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",\n    http_request_count_graff=\"403\"\n  }[1h])\n)",
+            "format": "time_series",
+            "hide": false,
+            "instant": false,
+            "interval": "1h",
+            "legendFormat": "403",
+            "range": true,
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(url_map_name) (\n  increase(logging_googleapis_com:user_http_request_count_graff{\n    url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",\n    http_request_count_graff=\"404\"\n  }[1h])\n)",
+            "format": "time_series",
+            "hide": false,
+            "instant": false,
+            "interval": "1h",
+            "legendFormat": "404",
+            "range": true,
+            "refId": "D"
+          },
+          {
+            "datasource": {
+              "type": "prometheus",
+              "uid": "gcp-prometheus"
+            },
+            "editorMode": "code",
+            "expr": "sum by(url_map_name) (\n  increase(logging_googleapis_com:user_http_request_count_graff{\n    url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",\n    http_request_count_graff=\"429\"\n  }[1h])\n)",
+            "hide": false,
+            "instant": false,
+            "interval": "1h",
+            "legendFormat": "429",
+            "range": true,
+            "refId": "E"
+          }
+        ],
+        "title": "HTTP request 4xx (Portal)",
+        "transformations": [
+          {
+            "id": "joinByField",
+            "options": {
+              "byField": "Time",
+              "mode": "outer"
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {},
+              "includeByName": {},
+              "indexByName": {},
+              "renameByName": {
+                "400": "400 (Bad Request )",
+                "401": "401 (Unauthorized)",
+                "403": "403 (Forbidden)",
+                "404": "404 (Not Found)",
+                "429": "429 (Too Many Requests)"
+              }
+            }
+          }
+        ],
+        "type": "table"
+      }
+    ],
+    "preload": false,
+    "refresh": "auto",
+    "schemaVersion": 41,
+    "tags": [],
+    "templating": {
+      "list": [
+        {
+          "current": {
+            "text": [
+              "200"
+            ],
+            "value": [
+              "200"
+            ]
+          },
+          "definition": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",  http_request_count_graff=~\"2|200|201|202|203|204|205|206|207|208|226\"} [${__interval}])))",
+          "hide": 2,
+          "includeAll": false,
+          "multi": true,
+          "name": "httpStatus200Portal",
+          "options": [],
+          "query": {
+            "qryType": 3,
+            "query": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",  http_request_count_graff=~\"2|200|201|202|203|204|205|206|207|208|226\"} [${__interval}])))",
+            "refId": "PrometheusVariableQueryEditor-VariableQuery"
+          },
+          "refresh": 1,
+          "regex": ".*http_request_count_graff=\\\"(.*)\\\".*",
+          "type": "query"
+        },
+        {
+          "current": {
+            "text": [
+              "200"
+            ],
+            "value": [
+              "200"
+            ]
+          },
+          "definition": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",  http_request_count_graff=~\"2|200|201|202|203|204|205|206|207|208|226\"} [${__interval}])))",
+          "hide": 2,
+          "includeAll": false,
+          "multi": true,
+          "name": "httpStatus200Intranet",
+          "options": [],
+          "query": {
+            "qryType": 3,
+            "query": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",  http_request_count_graff=~\"2|200|201|202|203|204|205|206|207|208|226\"} [${__interval}])))",
+            "refId": "PrometheusVariableQueryEditor-VariableQuery"
+          },
+          "refresh": 1,
+          "regex": ".*http_request_count_graff=\\\"(.*)\\\".*",
+          "type": "query"
+        },
+        {
+          "current": {
+            "text": [
+              "302"
+            ],
+            "value": [
+              "302"
+            ]
+          },
+          "definition": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",  http_request_count_graff=~\"300|301|302|303|304|305|306|307|308\"} [${__interval}])))",
+          "hide": 2,
+          "multi": true,
+          "name": "httpStatus300Portal",
+          "options": [],
+          "query": {
+            "qryType": 3,
+            "query": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",  http_request_count_graff=~\"300|301|302|303|304|305|306|307|308\"} [${__interval}])))",
+            "refId": "PrometheusVariableQueryEditor-VariableQuery"
+          },
+          "refresh": 1,
+          "regex": ".*http_request_count_graff=\\\"(.*)\\\".*",
+          "type": "query"
+        },
+        {
+          "current": {
+            "text": [
+              "301"
+            ],
+            "value": [
+              "301"
+            ]
+          },
+          "definition": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",  http_request_count_graff=~\"300|301|302|303|304|305|306|307|308\"} [${__interval}])))",
+          "hide": 2,
+          "multi": true,
+          "name": "httpStatus300Intranet",
+          "options": [],
+          "query": {
+            "qryType": 3,
+            "query": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",  http_request_count_graff=~\"300|301|302|303|304|305|306|307|308\"} [${__interval}])))",
+            "refId": "PrometheusVariableQueryEditor-VariableQuery"
+          },
+          "refresh": 1,
+          "regex": ".*http_request_count_graff=\\\"(.*)\\\".*",
+          "type": "query"
+        },
+        {
+          "current": {
+            "text": [
+              "403"
+            ],
+            "value": [
+              "403"
+            ]
+          },
+          "definition": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",  http_request_count_graff=~\"400|401|402|403|404|405|406|407|408|409|410|411|412|413|414|415|416|417|418|421|422|423|424|425|426|428|429|431|451\"} [${__interval}])))",
+          "hide": 2,
+          "includeAll": false,
+          "multi": true,
+          "name": "httpStatus400Portal",
+          "options": [],
+          "query": {
+            "qryType": 3,
+            "query": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",  http_request_count_graff=~\"400|401|402|403|404|405|406|407|408|409|410|411|412|413|414|415|416|417|418|421|422|423|424|425|426|428|429|431|451\"} [${__interval}])))",
+            "refId": "PrometheusVariableQueryEditor-VariableQuery"
+          },
+          "refresh": 1,
+          "regex": ".*http_request_count_graff=\\\"(.*)\\\".*",
+          "type": "query"
+        },
+        {
+          "current": {
+            "text": "404",
+            "value": "404"
+          },
+          "definition": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",  http_request_count_graff=~\"400|401|402|403|404|405|406|407|408|409|410|411|412|413|414|415|416|417|418|421|422|423|424|425|426|428|429|431|451\"} [${__interval}])))",
+          "hide": 2,
+          "includeAll": false,
+          "name": "httpStatus400Intranet",
+          "options": [],
+          "query": {
+            "qryType": 3,
+            "query": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",  http_request_count_graff=~\"400|401|402|403|404|405|406|407|408|409|410|411|412|413|414|415|416|417|418|421|422|423|424|425|426|428|429|431|451\"} [${__interval}])))",
+            "refId": "PrometheusVariableQueryEditor-VariableQuery"
+          },
+          "refresh": 1,
+          "regex": ".*http_request_count_graff=\\\"(.*)\\\".*",
+          "type": "query"
+        },
+        {
+          "current": {
+            "text": [],
+            "value": []
+          },
+          "definition": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",  http_request_count_graff=~\"500|501|502|503|504|505|506|507|508|510|511\"} [${__interval}])))",
+          "hide": 2,
+          "includeAll": false,
+          "multi": true,
+          "name": "httpStatus500Portal",
+          "options": [],
+          "query": {
+            "qryType": 3,
+            "query": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-arigdaurhxzflllegu-ingress-qvat8knv\",  http_request_count_graff=~\"500|501|502|503|504|505|506|507|508|510|511\"} [${__interval}])))",
+            "refId": "PrometheusVariableQueryEditor-VariableQuery"
+          },
+          "refresh": 1,
+          "regex": ".*http_request_count_graff=\\\"(.*)\\\".*",
+          "type": "query"
+        },
+        {
+          "current": {
+            "text": [
+              "502"
+            ],
+            "value": [
+              "502"
+            ]
+          },
+          "definition": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",  http_request_count_graff=~\"500|501|502|503|504|505|506|507|508|510|511\"} [${__interval}])))",
+          "hide": 2,
+          "includeAll": false,
+          "multi": true,
+          "name": "httpStatus500Intranet",
+          "options": [],
+          "query": {
+            "qryType": 3,
+            "query": "query_result(sum by(http_request_count_graff) (increase(logging_googleapis_com:user_http_request_count_graff{url_map_name=\"k8s2-um-b9kfs520-vyukoqbtlkoqkjidfo-ingress-06dg3933\",  http_request_count_graff=~\"500|501|502|503|504|505|506|507|508|510|511\"} [${__interval}])))",
+            "refId": "PrometheusVariableQueryEditor-VariableQuery"
+          },
+          "refresh": 1,
+          "regex": ".*http_request_count_graff=\\\"(.*)\\\".*",
+          "type": "query"
+        }
+      ]
+    },
+    "time": {
+      "from": "now-24h",
+      "to": "now"
+    },
+    "timepicker": {},
+    "timezone": "browser",
+    "title": "PETROBRAS Monitoring",
+    "uid": "petro_monitoring",
+    "version": 2
+  }
